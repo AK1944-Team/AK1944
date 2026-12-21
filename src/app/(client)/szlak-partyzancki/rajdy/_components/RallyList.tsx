@@ -35,6 +35,7 @@ export const RallyList = async ({ currentPage }: PageProps) => {
                 alt={rally.title ?? "Brak tytułu"}
                 sizes="80vw"
                 fill
+                unoptimized={rally.imageIsPreoptimized}
                 className="object-cover pb-20"
               />
             </div>

@@ -4,6 +4,7 @@ import {
   type JSXConverters,
 } from "@payloadcms/richtext-lexical/react";
 import { getMediaUrl } from "@/utils/getMediaUrl";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 import Image from "next/image";
 import type { Media } from "../../payload-types";
 
@@ -11,11 +12,13 @@ export const converters = {
   ...defaultJSXConverters,
 
   upload: ({ node }) => {
-    const url =
+    const media =
       typeof node.value === "object" && node.value !== null
-        ? (node.value as Media).url
-        : node.fields?.url;
-    const src = getMediaUrl(url);
+        ? (node.value as Media)
+        : null;
+    const url = media?.url ?? node.fields?.url;
+    const image = getPayloadImage(media);
+    const src = media ? image.src : getMediaUrl(url);
 
     if (!src) return null;
 
@@ -31,6 +34,7 @@ export const converters = {
           src={src}
           width={300}
           height={300}
+          unoptimized={media ? image.unoptimized : false}
           className="my-6 w-full rounded-lg object-cover"
           loading="lazy"
         />

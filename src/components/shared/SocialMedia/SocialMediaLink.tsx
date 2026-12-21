@@ -1,7 +1,7 @@
 import type { Media } from "@/payload-types";
 import Image from "next/image";
 import Link from "next/link";
-import { DEFAULT_IMAGE } from "../../../utils/constants";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 
 interface Props {
   size?: number;
@@ -15,6 +15,9 @@ export const SocialMediaLink = ({ size = 32, url, name, svg }: Props) => {
     return null;
   }
 
+  const icon = getPayloadImage(svg, "icon");
+  if (!icon.src) return null;
+
   return (
     <Link
       href={url}
@@ -25,11 +28,12 @@ export const SocialMediaLink = ({ size = 32, url, name, svg }: Props) => {
       className="transition-opacity hover:opacity-80"
     >
       <Image
-        src={svg.url ? svg.url : DEFAULT_IMAGE}
+        src={icon.src}
         alt=""
         aria-hidden="true"
         width={size}
         height={size}
+        unoptimized={icon.unoptimized}
       />
     </Link>
   );

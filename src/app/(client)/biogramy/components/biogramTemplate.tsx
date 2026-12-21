@@ -39,6 +39,7 @@ export const BiogramHistory = ({ biogram }: { biogram: Biogram }) => {
             <div className="relative mx-auto my-6 aspect-[0.79] h-[400px] w-full max-w-[600px] tablet:h-[600px] desktop:float-right desktop:mb-6 desktop:ml-10 desktop:mt-2 desktop:h-[600px] desktop:w-[450px] desktop:max-w-[450px]">
               <FeaturedImage
                 featuredImage={biogram.portrait}
+                variant="display"
                 fallbackAlt={"Zdjęcie weterana Armii Krajowej"}
                 fill
                 className="rounded object-cover"

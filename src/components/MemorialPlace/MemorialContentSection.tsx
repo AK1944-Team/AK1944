@@ -58,6 +58,7 @@ export const MemorialContentSection = ({ place }: { place: PlaceDetails }) => {
             alt={place.name}
             width={300}
             height={200}
+            unoptimized={place.imageIsPreoptimized}
             className="rounded-desktop w-full object-cover"
           />
         ) : (

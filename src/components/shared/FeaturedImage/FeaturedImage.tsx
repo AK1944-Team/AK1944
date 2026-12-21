@@ -1,28 +1,31 @@
 import Image, { type ImageProps } from "next/image";
 import { type Media } from "@/payload-types";
 import { DEFAULT_IMAGE } from "@/utils/constants";
-import { getMediaUrl } from "@/utils/getMediaUrl";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 
 interface FeaturedImageProps extends Omit<ImageProps, "src" | "alt"> {
   featuredImage?: string | null | Media;
   fallbackAlt: string;
+  variant?: "thumbnail" | "display";
 }
 
 export const FeaturedImage = ({
   featuredImage,
   fallbackAlt,
+  variant = "thumbnail",
   ...props
 }: FeaturedImageProps) => {
   const media =
     featuredImage && typeof featuredImage === "object" ? featuredImage : null;
 
-  const imageSrc = getMediaUrl(media?.url, DEFAULT_IMAGE);
+  const { src, unoptimized } = getPayloadImage(media, variant);
 
   return (
     <Image
-      src={imageSrc ?? DEFAULT_IMAGE}
-      alt={media?.alt || fallbackAlt}
       {...props}
+      src={src ?? DEFAULT_IMAGE}
+      alt={media?.alt || fallbackAlt}
+      unoptimized={unoptimized}
     />
   );
 };

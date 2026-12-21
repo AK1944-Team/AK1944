@@ -110,7 +110,7 @@ export const GallerySlider = ({ images, onImageClick }: GallerySliderProps) => {
           }}
         >
           {images.map((image, id) => {
-            const imageSrc = getMediaUrl(image.src);
+            const imageSrc = getMediaUrl(image.thumbnailSrc ?? image.src);
 
             if (!imageSrc) return null;
 
@@ -130,6 +130,7 @@ export const GallerySlider = ({ images, onImageClick }: GallerySliderProps) => {
                       alt={image.alt}
                       fill
                       sizes="(min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
+                      unoptimized={image.thumbnailIsPreoptimized}
                       className="object-cover"
                     />
                   </div>
