@@ -36,18 +36,23 @@ const formatDate = (dateString: string): string => {
 
 const mapGalleryImages = (gallery: Gallery): GalleryImage[] => {
   return (gallery.images || [])
-    .map((item) => {
+    .map((item): GalleryImage | null => {
       // When hasMany is true, item is directly string | Media (not wrapped in { image: ... })
       const media = typeof item === "string" ? null : item;
 
       if (!media) return null;
 
-      const imageUrl = getMediaUrl(media.url);
+      const displayUrl = media.sizes?.display?.url;
+      const thumbnailUrl = media.sizes?.galleryThumbnail?.url;
+      const imageUrl = getMediaUrl(displayUrl ?? media.url);
 
       if (!imageUrl) return null;
 
       return {
         src: imageUrl,
+        srcIsPreoptimized: Boolean(displayUrl),
+        thumbnailSrc: getMediaUrl(thumbnailUrl ?? media.url) ?? undefined,
+        thumbnailIsPreoptimized: Boolean(thumbnailUrl),
         alt: media.alt || gallery.title,
       };
     })

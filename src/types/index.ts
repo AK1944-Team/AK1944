@@ -48,6 +48,7 @@ export interface PlaceDetails {
   highlight?: string | { text: string; align: "left" | "center" | "right" }[];
   descriptionContinuation?: string;
   image?: string;
+  imageIsPreoptimized?: boolean;
 }
 
 export interface ContainerProps {
@@ -77,6 +78,9 @@ export type SearchParamsProps = {
 // Gallery types
 export interface GalleryImage {
   src: string;
+  srcIsPreoptimized?: boolean;
+  thumbnailSrc?: string;
+  thumbnailIsPreoptimized?: boolean;
   alt: string;
 }
 

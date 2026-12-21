@@ -2,7 +2,7 @@ import { Heading } from "@/components/shared/Heading/Heading";
 import { fetchCollection } from "@/dataAccess/fetchPayloadCollection";
 import type { Media } from "@/payload-types";
 import { BIOGRAM_BG_IMAGE } from "@/utils/constants";
-import { getMediaUrl } from "@/utils/getMediaUrl";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -34,19 +34,18 @@ export default async function MorePeopleBiograms({
       </Heading>
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 pt-16 tablet:grid-cols-2 desktop:grid-cols-3 desktop:gap-14">
-        {randomPeople.map(({ id, name, portrait, slug }) => {
+        {randomPeople.map(({ id, name, portrait: rawPortrait, slug }) => {
           const BIOGRAM_PLACEHOLDER_IMAGE =
             "/images/biogramy/BiogramPlaceholderImage.webp";
 
           const media =
-            portrait && typeof portrait === "object"
-              ? (portrait as Media)
+            rawPortrait && typeof rawPortrait === "object"
+              ? (rawPortrait as Media)
               : null;
 
-          const portraitUrl = getMediaUrl(
-            media?.url,
-            BIOGRAM_PLACEHOLDER_IMAGE,
-          );
+          const portraitImage = getPayloadImage(media);
+          const portraitUrl =
+            portraitImage.src ?? BIOGRAM_PLACEHOLDER_IMAGE;
           const hasPortrait = Boolean(media?.url);
 
           return (
@@ -58,6 +57,7 @@ export default async function MorePeopleBiograms({
                     alt={media?.alt || name}
                     width={288}
                     height={350}
+                    unoptimized={portraitImage.unoptimized}
                     className="h-[350px] w-[288px] cursor-pointer rounded object-cover p-4 transition-opacity hover:opacity-80 tablet:h-[350px]"
                   />
 

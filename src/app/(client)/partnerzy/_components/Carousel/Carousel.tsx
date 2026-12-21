@@ -10,6 +10,7 @@ interface Partner {
   name: string;
   href?: string | null;
   image?: string;
+  imageIsPreoptimized?: boolean;
 }
 
 interface Props {
@@ -25,13 +26,18 @@ export const Carousel = ({ items }: Props) => {
   return (
     <div className="overflow-hidden" ref={emblaRef}>
       <ul className="flex gap-4">
-        {items.map(({ id, name, href, image }) => (
+        {items.map(({ id, name, href, image, imageIsPreoptimized }) => (
           <li
             key={id}
             className="flex min-w-0 flex-shrink-0 flex-grow-0 items-center justify-center hover:brightness-75"
             title={name}
           >
-            <PartnerCard name={name} href={href} image={image} />
+            <PartnerCard
+              name={name}
+              href={href}
+              image={image}
+              imageIsPreoptimized={imageIsPreoptimized}
+            />
           </li>
         ))}
 

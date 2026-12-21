@@ -2,17 +2,14 @@ import type { PlaceDetails } from "@/types";
 import type { MemorialPlace } from "@/payload-types";
 import { fetchCollection, fetchBySlug } from "./fetchPayloadCollection";
 import { extractTextFromRichText } from "@/utils";
-import { getMediaUrl } from "@/utils/getMediaUrl";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 
 const mapPayloadMemorialPlaceToPlaceDetails = (
   place: MemorialPlace,
 ): PlaceDetails => {
-  const rawImageUrl =
-    typeof place.featuredImage === "object" && place.featuredImage?.url
-      ? place.featuredImage.url
-      : undefined;
-
-  const imageUrl = getMediaUrl(rawImageUrl) ?? undefined;
+  const media =
+    typeof place.featuredImage === "object" ? place.featuredImage : null;
+  const image = getPayloadImage(media);
 
   const highlight = place.highlight?.map((h) => ({
     text: h.text || "",
@@ -27,7 +24,8 @@ const mapPayloadMemorialPlaceToPlaceDetails = (
     description: place.description
       ? extractTextFromRichText(place.description)
       : "",
-    image: imageUrl,
+    image: image.src ?? undefined,
+    imageIsPreoptimized: image.unoptimized,
     highlight,
     descriptionContinuation: place.descriptionContinuation
       ? extractTextFromRichText(place.descriptionContinuation)

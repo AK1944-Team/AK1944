@@ -29,5 +29,36 @@ export const Media: CollectionConfig = {
       label: "Tekst alternatywny",
     },
   ],
-  upload: true,
+  upload: {
+    imageSizes: [
+      {
+        name: "icon",
+        width: 128,
+        height: 128,
+        fit: "inside",
+        withoutEnlargement: true,
+      },
+      {
+        name: "contentThumbnail",
+        width: 640,
+        height: 640,
+        fit: "inside",
+        withoutEnlargement: true,
+      },
+      {
+        name: "galleryThumbnail",
+        width: 640,
+        height: 640,
+        fit: "cover",
+        withoutEnlargement: true,
+      },
+      {
+        name: "display",
+        width: 1920,
+        height: 1440,
+        fit: "inside",
+        withoutEnlargement: true,
+      },
+    ],
+  },
 };

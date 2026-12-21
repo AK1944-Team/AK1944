@@ -1,7 +1,7 @@
 import { Heading } from "@/components/shared/Heading/Heading";
 import { Carousel } from "./Carousel/Carousel";
 import { fetchCollection } from "@/dataAccess/fetchPayloadCollection";
-import type { Media } from "@/payload-types";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 
 export const OurPartners = async () => {
   const { docs: partnersData } = await fetchCollection({
@@ -9,15 +9,18 @@ export const OurPartners = async () => {
     query: { sort: "-createdAt", limit: 0, pagination: false },
   });
 
-  const partners = partnersData.map((p) => ({
-    id: p.id,
-    name: p.name,
-    href: p.href,
-    image:
-      p.image && typeof p.image === "object"
-        ? ((p.image as Media).url ?? undefined)
-        : undefined,
-  }));
+  const partners = partnersData.map((p) => {
+    const media = p.image && typeof p.image === "object" ? p.image : null;
+    const image = getPayloadImage(media);
+
+    return {
+      id: p.id,
+      name: p.name,
+      href: p.href,
+      image: image.src ?? undefined,
+      imageIsPreoptimized: image.unoptimized,
+    };
+  });
 
   return (
     <section aria-labelledby="our-partners-heading" className="space-y-6 py-10">

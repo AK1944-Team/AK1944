@@ -4,11 +4,20 @@ interface Props {
   name: string;
   href?: string | null;
   image?: string;
+  imageIsPreoptimized?: boolean;
 }
 
 const SIZE = 320;
 
-const Content = ({ name, image }: { name: string; image?: string }) =>
+const Content = ({
+  name,
+  image,
+  imageIsPreoptimized,
+}: {
+  name: string;
+  image?: string;
+  imageIsPreoptimized?: boolean;
+}) =>
   image ? (
     <Image
       className="max-h-80 max-w-80"
@@ -17,12 +26,18 @@ const Content = ({ name, image }: { name: string; image?: string }) =>
       title={name}
       width={SIZE}
       height={SIZE}
+      unoptimized={imageIsPreoptimized}
     />
   ) : (
     <h5 className="text-center text-xl font-bold text-greenMain">{name}</h5>
   );
 
-export const PartnerCard = ({ name, href, image }: Props) => (
+export const PartnerCard = ({
+  name,
+  href,
+  image,
+  imageIsPreoptimized,
+}: Props) => (
   <article className="flex h-full w-full items-center justify-center overflow-hidden p-2 contrast:bg-[#FFFFFF]">
     {href ? (
       <a
@@ -31,11 +46,19 @@ export const PartnerCard = ({ name, href, image }: Props) => (
         rel="noopener noreferrer"
         className="max-h-80 max-w-80"
       >
-        <Content name={name} image={image} />
+        <Content
+          name={name}
+          image={image}
+          imageIsPreoptimized={imageIsPreoptimized}
+        />
       </a>
     ) : (
       <div className="max-h-80 max-w-80">
-        <Content name={name} image={image} />
+        <Content
+          name={name}
+          image={image}
+          imageIsPreoptimized={imageIsPreoptimized}
+        />
       </div>
     )}
   </article>

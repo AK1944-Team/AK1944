@@ -35,6 +35,7 @@ export const MemorialPlace = ({ place }: { place: PlaceDetails }) => {
             alt={place.name}
             width={288}
             height={191}
+            unoptimized={place.imageIsPreoptimized}
             className="rounded-desktop size-[191px] w-full object-cover transition-all duration-300 tablet:size-[200px] desktop:size-[250px]"
           />
         ) : (

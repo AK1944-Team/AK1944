@@ -5,6 +5,7 @@ export type Rally = {
   date?: string;
   description?: string;
   imageUrl?: string;
+  imageIsPreoptimized?: boolean;
   relation?: string[];
   images?: SliderImage[];
 };

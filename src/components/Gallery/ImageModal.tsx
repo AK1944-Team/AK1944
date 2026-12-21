@@ -140,6 +140,7 @@ export const ImageModal = ({
               alt={currentImage.alt}
               fill
               sizes="90vw"
+              unoptimized={currentImage.srcIsPreoptimized}
               className="object-contain"
               priority
             />

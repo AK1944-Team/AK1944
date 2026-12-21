@@ -7,6 +7,7 @@ import { extractTextFromRichText } from "@/utils";
 import { fetchCollection, fetchBySlug } from "./fetchPayloadCollection";
 import { getPayload } from "payload";
 import { getMediaUrl } from "@/utils/getMediaUrl";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 import { unstable_cache } from "next/cache";
 import {
   getPayloadCollectionCacheTag,
@@ -16,6 +17,7 @@ import {
 const mapPayloadRallyToRally = (rally: PayloadRally): Rally => {
   const media =
     typeof rally.featuredImage === "string" ? null : rally.featuredImage;
+  const image = getPayloadImage(media);
 
   return {
     id: rally.id,
@@ -23,7 +25,8 @@ const mapPayloadRallyToRally = (rally: PayloadRally): Rally => {
     title: rally.title,
     date: rally.rallyDate || undefined,
     description: rally.description || undefined,
-    imageUrl: getMediaUrl(media?.url) ?? undefined,
+    imageUrl: image.src ?? undefined,
+    imageIsPreoptimized: image.unoptimized,
   };
 };
 
@@ -123,17 +126,22 @@ const mapPayloadRallyGalleryImages = (
   gallery: Exclude<PayloadRally["linkedGallery"], string> | null | undefined,
 ): GalleryImage[] => {
   return (gallery?.images || [])
-    .map((item) => {
+    .map((item): GalleryImage | null => {
       const media = typeof item === "string" ? null : item;
 
       if (!media) return null;
 
-      const imageUrl = getMediaUrl(media.url);
+      const displayUrl = media.sizes?.display?.url;
+      const thumbnailUrl = media.sizes?.galleryThumbnail?.url;
+      const imageUrl = getMediaUrl(displayUrl ?? media.url);
 
       if (!imageUrl) return null;
 
       return {
         src: imageUrl,
+        srcIsPreoptimized: Boolean(displayUrl),
+        thumbnailSrc: getMediaUrl(thumbnailUrl ?? media.url) ?? undefined,
+        thumbnailIsPreoptimized: Boolean(thumbnailUrl),
         alt: media.alt || gallery?.title || "",
       };
     })

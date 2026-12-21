@@ -72,6 +72,16 @@ npm run dev
 # Open http://localhost:3000 in browser.
 ```
 
+### Payload image delivery
+
+Payload uses Sharp to generate icon, content-thumbnail, gallery-thumbnail, and
+display-size variants for uploaded images. The frontend serves generated
+variants directly from the CMS instead of sending them through Vercel Image
+Optimization. Media uploaded before these sizes were configured must be
+re-uploaded or otherwise regenerated on the CMS server before the frontend can
+use the generated variants; until then, it falls back to the original image and
+Next.js optimization.
+
 ## 🔧 Environment Variables
 
 Copy the `.env.example` file to `.env.local` and fill in the required values.

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Heading } from "@/components/shared/Heading/Heading";
 import { fetchCollection } from "@/dataAccess/fetchPayloadCollection";
 import type { Media } from "@/payload-types";
-import { getMediaUrl } from "@/utils/getMediaUrl";
+import { getPayloadImage } from "@/utils/getPayloadImage";
 
 export async function MemorialRelatedPlaces({
   currentSlug,
@@ -46,7 +46,8 @@ export async function MemorialRelatedPlaces({
               ? (place.featuredImage as Media)
               : null;
 
-          const imageUrl = getMediaUrl(media?.url, PLACEHOLDER_IMAGE);
+          const image = getPayloadImage(media);
+          const imageUrl = image.src ?? PLACEHOLDER_IMAGE;
 
           return (
             <Link
@@ -60,6 +61,7 @@ export async function MemorialRelatedPlaces({
                 alt={media?.alt || place.name || ""}
                 width={300}
                 height={200}
+                unoptimized={image.unoptimized}
                 className="rounded-desktop w-full max-w-[350px] object-cover"
               />
 
